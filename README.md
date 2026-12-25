@@ -24,4 +24,4 @@ Open `index.html` in a browser, or host these files on any static site, such as 
 
 ## Credits
 
-Built with Claude. Bonus words come from [SCOWL](http://wordlist.aspell.net/) by Kevin Atkinson and were filtered for children.
+Made by Charlotte, built with Claude. Bonus words come from [SCOWL](http://wordlist.aspell.net/) by Kevin Atkinson and were filtered for children.
