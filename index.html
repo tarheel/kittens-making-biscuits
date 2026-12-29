@@ -12,6 +12,16 @@ body{margin:0;background:var(--deep);color:var(--cream);font:600 17px/1.3 'Baloo
 button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 main{max-width:620px;min-height:100%;margin:auto;display:flex;flex-direction:column}
+.th{cursor:pointer}.th:focus{outline:none}.th:focus-visible{outline:3px solid var(--coral)}.th *{pointer-events:visible}
+.act{transform-box:fill-box;transform-origin:50% 100%;animation:var(--t,.9s) ease-in-out 1}.hang{transform-origin:50% 0}
+.wob{animation-name:wob}.jump{animation-name:jump}.sq{animation-name:sq}.swing{animation-name:swing}.shake2{animation-name:shake2}.roll{animation-name:roll;transform-origin:50% 50%}.chug{animation-name:chug}.launch{animation-name:launch}.float{animation-name:float}.flut{animation-name:flut}.glow{animation-name:glow}.open{animation-name:open}.poke{animation-name:poke}
+@keyframes wob{15%,55%{transform:rotate(-5deg)}35%,75%{transform:rotate(5deg)}}@keyframes jump{25%,70%{transform:translateY(-13px)}48%{transform:scale(1.06,.94)}}@keyframes sq{20%,60%{transform:scale(1.05,.78)}40%,80%{transform:scale(.98,1.12)}}
+@keyframes swing{15%{transform:rotate(7deg)}40%{transform:rotate(-6deg)}65%{transform:rotate(4deg)}85%{transform:rotate(-2deg)}}@keyframes shake2{10%,30%,50%,70%,90%{transform:translateX(-2px)}20%,40%,60%,80%{transform:translateX(2px)}}
+@keyframes roll{50%{transform:translateX(34px) rotate(300deg)}}@keyframes chug{20%{transform:translateX(12px)}50%{transform:translateX(56px)}}@keyframes launch{12%{transform:translateY(3px) scale(1.05,.95)}48%,56%{transform:translateY(-210px)}}@keyframes float{50%{transform:translate(5px,-24px) rotate(3deg)}}
+@keyframes flut{20%{transform:translate(9px,-11px)}45%{transform:translate(-11px,-4px)}70%{transform:translate(6px,9px)}}@keyframes glow{25%,65%{filter:brightness(1.35) drop-shadow(0 0 7px #ffe9a8)}45%{filter:brightness(1.05)}}@keyframes open{25%,75%{transform:scaleX(.82) skewY(-3deg)}}@keyframes poke{30%,60%{transform:translateY(-14px) rotate(-5deg)}45%{transform:translateY(-10px) rotate(5deg)}}
+.bit{pointer-events:none;opacity:0;animation:up 1.5s ease-out}.bit.fall{animation-name:fall}.bit.peek{animation:peek 3.6s ease-in-out}@keyframes up{12%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--x),-58px)}}@keyframes fall{10%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),74px) rotate(120deg)}}@keyframes peek{0%{opacity:1;transform:translateY(34px)}18%,80%{opacity:1;transform:none}100%{opacity:1;transform:translateY(34px)}}
+header #mute{padding:0;width:44px;justify-content:center;flex:none}#mute svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#mute .x,#mute.off .o{display:none}#mute.off .x{display:inline}#mute.off{opacity:.65}
+@media(max-width:480px){header{gap:6px;padding:6px 10px}header button,#treats{padding:0 11px}h1{font-size:14px!important}}@media(max-width:350px){h1{font-size:0!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{display:flex;align-items:center;gap:8px;padding:6px 16px;background:var(--deep)}
 h1{font-size:clamp(19px,5.4vw,27px);line-height:1.05;margin:0;flex:1;font-weight:800}
@@ -51,7 +61,7 @@ dialog .big{background:var(--coral);color:#2b0d08;border-radius:24px;padding:0 2
 #grid{margin-bottom:16px;max-height:46vh;overflow-y:auto;padding:2px}#grid h3{margin:10px 0 5px;font-size:17px;text-align:left}#grid div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 #grid button{border-radius:14px;background:var(--wall);padding:0}#grid .now{background:var(--sun)}#grid button:disabled{background:#e6dfcc;color:#6d6a5e;cursor:default}
 @media(min-width:700px){main{max-width:900px}#room{width:100vw;margin-inline:calc(50% - 50vw)}}
-@media(min-width:700px) and (min-height:900px){:root{--w:clamp(330px,34vh,420px)}#room{height:31vh}h1{font-size:36px}header{padding-block:10px}header button,#treats{font-size:21px;height:52px;border-radius:26px;padding:0 20px}
+@media(min-width:700px) and (min-height:900px){:root{--w:clamp(330px,34vh,420px)}#room{height:31vh}h1{font-size:36px}header{padding-block:10px}header button,#treats{font-size:21px;height:52px;border-radius:26px;padding:0 20px}header #mute{width:52px}
 #slots{padding-top:22px;gap:12px 26px}.w i{width:44px;height:48px;font-size:30px;border-radius:11px}#slots.many{gap:9px 22px}.many .w i{width:36px;height:41px;font-size:26px;border-radius:9px}
 #msg{font-size:23px;min-height:36px;line-height:28px;padding-top:4px}#bon{font-size:20px;min-height:34px}#bon b{line-height:32px;border-radius:16px}#rn{font-size:19px}#cur{height:60px;font-size:40px}#cur span{line-height:54px;border-radius:27px;padding:0 26px}#play{padding-bottom:24px;margin-block:auto}
 .l{width:92px;height:92px;margin:-46px;font-size:60px}.side button{width:88px;height:88px;font-size:19px;border-radius:28px}.side svg{width:36px;height:36px}.side button.go{font-size:30px}.side{gap:22px}
@@ -60,7 +70,7 @@ dialog{width:540px;padding:32px;font-size:21px}dialog h2{font-size:44px}#grid di
 @media(max-width:699px) and (min-height:701px){main #room{height:clamp(92px,calc(100vh - 588px),27vh)}main:has(.many) #room{height:clamp(92px,calc(100vh - 630px),27vh)}}
 @media(min-width:700px) and (min-height:900px){main:has(.many) #room{height:28vh}}
 </style></head><body><main>
-<header><h1>Kittens Making Biscuits</h1><div id="treats" aria-label="Fish treats"></div><button id="lvb"></button></header>
+<header><h1>Kittens Making Biscuits</h1><div id="treats" aria-label="Fish treats"></div><button id="mute" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="o" d="M16.5 9q2 3 0 6M19 6.500q4 5.5 0 11"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button><button id="lvb"></button></header>
 <div id="rw"><svg id="room" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-label="The kittens' room"></svg><div id="rn"></div><button id="prv" aria-label="See the room before">‹</button><button id="nxt" aria-label="See the next room">›</button></div>
 <div id="slots"></div><div id="bon" aria-label="Bonus words you found"></div><div id="msg" role="status"></div><div id="cur"></div>
 <div id="play"><div class="side"><button id="mix"><svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Mix</button><button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0l-1 2H9z"/></svg>Hint<small id="cost"></small></button></div>
@@ -68,7 +78,7 @@ dialog{width:540px;padding:32px;font-size:21px}dialog h2{font-size:44px}#grid di
 <div class="side"><button id="go" class="go">Go</button><button id="clr"><svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12zM12 9l6 6M18 9l-6 6"/></svg>Clear</button></div></div>
 </main>
 <dialog id="win"><h2 id="wt"></h2><p id="wp"></p><button class="big" id="next">Next level</button></dialog>
-<dialog id="pick"><h2>Pick a level</h2><div id="grid"></div><p style="font-size:15px">Swipe across letters, or tap them and press Go. Bonus words catch fish. A hint costs 4 fish and gives you a clue about what a word means. Tap a word first to choose which one. Play a level again to get new letters. Tap a kitten to change its fur.</p><button class="big" id="shut">Back to game</button></dialog>
+<dialog id="pick"><h2>Pick a level</h2><div id="grid"></div><p style="font-size:15px">Swipe across letters, or tap them and press Go. Bonus words catch fish. A hint costs 4 fish and gives you a clue about what a word means. Tap a word first to choose which one. Play a level again to get new letters. Tap a kitten to change its fur, and tap the things in the room to see what they do.</p><button class="big" id="shut">Back to game</button></dialog>
 <script>{
 // 432 puzzles, easiest first: 72 for each room, 9 for every 3 levels. Each level draws one at random from its 9. A puzzle is its words to find, shortest first; the last word gives the letters. Every word needs a clue in CLUES.
 const SETS=[
@@ -1495,7 +1505,7 @@ const ROOMS=[
  {n:'a rat-a-tat drum',f:'<path d="M300 162v18q18 9 36 0v-18z" fill="#ff6b57"/><path d="M300 164l9 18 9-16 9 16 9-18" fill="none" stroke="#ffd25a" stroke-width="2.5"/><ellipse cx="318" cy="162" rx="18" ry="5.5" fill="#fff7e3"/><path d="M308 160l-14-14M328 160l15-13" stroke="#8d6239" stroke-width="3" stroke-linecap="round"/><circle cx="294" cy="146" r="3.5" fill="#ffd25a"/><circle cx="343" cy="147" r="3.5" fill="#ffd25a"/>'},
  {n:'a castle dragon',b:'<path d="M176 78q-8-34 18-40 4-14 11-3 10-9 10 6 16 10 9 37z" fill="#5fb56a"/><path d="M186 48q-20-2-20 12 6 8 22 5z" fill="#7ccf83"/><circle cx="192" cy="50" r="3.2" fill="#12383c"/><circle cx="170" cy="57" r="1.5" fill="#12383c"/><path d="M222 62q20-22 30-8-6 4-4 12-12-2-22 8z" fill="#ffb13d"/><path d="M174 66q-12 0-16 6" fill="none" stroke="#ff8dc0" stroke-width="3" stroke-linecap="round"/>'}]},
 {name:'Secret attic',bg:wall('#3a3568','#8a5f45','#5b5390','#6d4834')+'<path d="M-1400-200h3200v212H800L400 60 200-6 0 60-400 12H-1400z" fill="#2a264f"/><path d="M-20 66L200-6 420 66" fill="none" stroke="#6d4834" stroke-width="8"/>',things:[
- {n:'a giant round window',b:'<circle cx="200" cy="66" r="50" fill="#a9713f"/><circle cx="200" cy="66" r="43" fill="#141a4a"/><circle cx="222" cy="50" r="10" fill="#ffb13d"/><ellipse cx="222" cy="50" rx="17" ry="4" fill="none" stroke="#ffe9a8" stroke-width="2.5" transform="rotate(-18 222 50)"/>'+dots([[172,48],[184,34],[206,32],[166,70],[236,74],[190,60]],['#fff'],1.8)},
+ {n:'a giant round window',b:'<clipPath id="pane"><circle cx="6" cy="-2" r="43"/></clipPath><circle cx="200" cy="66" r="50" fill="#a9713f"/><circle cx="200" cy="66" r="43" fill="#141a4a"/><circle cx="222" cy="50" r="10" fill="#ffb13d"/><ellipse cx="222" cy="50" rx="17" ry="4" fill="none" stroke="#ffe9a8" stroke-width="2.5" transform="rotate(-18 222 50)"/>'+dots([[172,48],[184,34],[206,32],[166,70],[236,74],[190,60]],['#fff'],1.8)},
  {n:'a telescope',b:'<g transform="translate(8 0)"><path d="M74 122l-20 40M76 122l20 40M75 122v38" stroke="#a9713f" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-32 75 112)"><rect x="42" y="103" width="58" height="17" rx="4" fill="#ffd25a"/><rect x="96" y="99" width="15" height="25" rx="4" fill="#f0b93a"/><rect x="34" y="106" width="10" height="11" rx="3" fill="#33323c"/></g></g>'},
  {n:'a galaxy rug',b:rug('#1c2160','#4a3fa0','#7c5cc4')+star(92,171,.6,'#ffe9a8')+star(306,172,.6,'#ffe9a8')+star(200,182,.5,'#ffe9a8')},
  {n:'a toy rocket',b:'<path d="M312 148l-14 14v-26zM346 148l14 14v-26z" fill="#ff6b57"/><path d="M308 150q-4-56 21-80 25 24 21 80z" fill="#fff7e3"/><path d="M316 92q4-14 13-22 9 8 13 22z" fill="#ff6b57"/><circle cx="329" cy="112" r="9" fill="#2f8f8b"/><circle cx="329" cy="112" r="6" fill="#bfe8f2"/><path d="M318 151h22l-11 13z" fill="#ffb13d"/>'},
@@ -1505,17 +1515,42 @@ const ROOMS=[
  {n:'golden crowns for both kittens',top:[[160,-46],[244,-79]].map(([x,y])=>`<path transform="translate(${x} ${126+y*.9})" d="M-15 2l-3-17 9 8 9-13 9 13 9-8-3 17z" fill="#ffd25a" stroke="#e8a92a" stroke-width="1.5"/>`).join('')}]}
 ];
 const LEVELS=144,PER=3,DRAW=9,CLUE=4,FISH=5; // number of levels, levels per room thing, puzzles to draw from for those levels, fish per clue, most fish from bonus words in one level
+// What each thing does when tapped, in the order of ROOMS: clip in snd/, movement, what flies out of it, seconds.
+const ACTS=`rug sq puff .8,bowl jump fish .9,yarn roll - 1.6,post shake2 - 1.1,pillow sq puff .7,fort wob - 1.2,lights glow star 2.6,flag swing - 1.1
+oven glow steam 2,fridge open fish 1.8,jars shake2 - .7,kettle shake2 steam 3,mat sq - .9,cookies jump crumb 1.5,pots swing - 1.9,cake sq crumb 1
+bed sq - 1,cloud sq puff .8,lamp glow star 1.6,teddy jump heart .8,stars glow star 2.4,trunk open star 1.1,fish wob bubble 1.8,canopy open - 1.2
+bees wob bee 2.4,fence shake2 - 1.4,pond sq bubble 1.1,tree wob apple 1.5,wings flut - 1.6,barrow chug - 2.2,robin jump note 2.1,rainbow glow star 2.6
+castle wob - .8,tiles jump note 2,balloons float - 2,train chug steam 1.8,horn swing star 1.3,rocker wob - 1.7,drum sq note 1.1,dragon poke steam 1
+owl glow owl 3.6,telescope wob star 1.1,galaxy glow star 1.6,rocket launch steam 2.8,chest jump coin 1.6,lanterns swing - 1.6,musicbox wob note 5.5,crowns jump star 1.4`.split('\n').map(r=>r.split(',').map(t=>t.split(' ')));
+const BITS={puff:'<circle r="7" fill="#fff" opacity=".85"/>',steam:'<path d="M-4 6q-6-6 0-11t9 2q6 5-1 9z" fill="#fff" opacity=".9"/>',star:star(0,0,.8,'#ffe45a'),heart:'<path d="M0 7q-13-9-6-14 4-2 6 2 2-4 6-2 7 5-6 14" fill="#ff5d7a"/>',
+note:'<path d="M-3 6V-8l9-2V4M-5 6h1M3 4h1" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="M-3 6V-8l9-2V4" fill="none" stroke="#5b2a86" stroke-width="2.4"/><ellipse cx="-5.5" cy="6" rx="3.6" ry="2.8" fill="#5b2a86"/><ellipse cx="3.5" cy="4" rx="3.6" ry="2.8" fill="#5b2a86"/>',
+bubble:'<circle r="5" fill="#d9f6ff" fill-opacity=".6" stroke="#fff" stroke-width="1.8"/><circle cx="-1.6" cy="-1.6" r="1.2" fill="#fff"/>',crumb:'<circle r="3.2" fill="#c98a4b"/>',coin:'<circle r="6" fill="#ffd25a" stroke="#e8a92a" stroke-width="1.8"/>',
+apple:'<circle r="6" fill="#ff4b45"/><path d="M0-5q0-4 4-5" stroke="#5a3a1c" stroke-width="1.8" fill="none"/>',fish:'<path d="M-9 0Q-3-7 4 0l6-4v8l-6-4Q-3 7-9 0" fill="#ff8a3d"/><circle cx="-5" cy="-1" r="1" fill="#12383c"/>',
+bee:'<ellipse cx="-2" cy="-5" rx="3" ry="4.5" fill="#fff" opacity=".85"/><ellipse rx="7" ry="4.8" fill="#ffd25a"/><path d="M-2-4.500v9M2-4.500v9" stroke="#33323c" stroke-width="2"/>',
+owl:'<ellipse cy="2" rx="15" ry="18" fill="#a9713f"/><path d="M-14-12l3-9 7 6M14-12l-3-9-7 6" fill="#a9713f"/><ellipse cy="8" rx="9" ry="10" fill="#e9cfa6"/><circle cx="-6" cy="-6" r="6.5" fill="#fff7e3"/><circle cx="6" cy="-6" r="6.5" fill="#fff7e3"/><circle cx="-5" cy="-6" r="3" fill="#12383c"/><circle cx="5" cy="-6" r="3" fill="#12383c"/><path d="M-2.5-2h5L0 3z" fill="#ffb13d"/>'};
 const COATS=[['#f39a3d','#d97a1f'],['#6b7280','#4b5563'],['#fffaf0','#e3d6c2'],['#33323c','#1f1e26'],['#c99a6b','#8d6239'],['#b9bfca','#8f97a6'],['#a8957c','#8a7760']];
 const KEY='kitten-words-2',OLD='kitten-words-1',$=i=>document.getElementById(i);
 // Rude words, in ROT13. The wheel never lines these up in either direction, and the game never repeats one back.
 const RUDE='fuvg penc cvff shpx phag pbpx qvpx cevpx ceng gjng fyhg fynt juber ovgpu gvg nff nefr onfgneq qnza uryy encr cbea nany nahf cravf frzra fcrez phz obbo gheq ahqr frk fcvp puvax pbba arteb avt anmv ubzb qlxr snt ergneq xvxr crei'.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt()-84)%26+97)).split(' ');
 const rude=t=>RUDE.some(w=>t.includes(w)),around=t=>{const b=[...t].reverse().join('');return rude(t+t.slice(0,-1))||rude(b+b.slice(0,-1))};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let s={v:2,lv:0,top:0,treats:6,coat:[6,3],prog:{},deal:{},done:[]},view=0,fresh=-1,pick=null,rnT,sel=[],order=[],drag=null,busy=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const fits=(w,l)=>{for(const c of w){const i=l.indexOf(c);if(i<0)return false;l=l.slice(0,i)+l.slice(i+1)}return true};
 const find=l=>{const x=SETS.find(x=>x.letters==l);if(x)x.bonus??=EXTRA.filter(w=>fits(w,l)&&!x.words.includes(w));return x};
 const L=()=>find(s.deal[s.lv]),P=()=>s.prog[L().letters]??={found:[],bonus:[],clue:[],fish:0};
 const won=()=>Math.floor(s.top/PER),newest=()=>Math.min(ROOMS.length-1,Math.floor(won()/8));
+// Sounds: snd/<clip>.mp3, or one of several at random. The number is how loud. Where each clip comes from: SOUNDS.md.
+const LOUD={tap:.16,word:.4,bonus:.6,wrong:.35,hint:.35,purr:.75,tophat:.5,pompom:.5,win:.4},MANY={purr:'abcd',tophat:'abc',pompom:'abc',win:'abc'};
+let ac,out,purring=null,lastPick={};const clips={};
+const clip=f=>clips[f]??=fetch(`snd/${f}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>ac.decodeAudioData(a)).catch(()=>{delete clips[f];return null});
+const sfxLoad=l=>{if(ac&&!s.mute)l.forEach(n=>MANY[n]?[...MANY[n]].forEach(c=>clip(n+'-'+c)):clip(n))};
+function wake(){if(s.mute||document.hidden)return;try{if(!ac){ac=new AudioContext();out=ac.createGain();out.connect(ac.destination);sfxLoad(Object.keys(LOUD));sfxLoad(ACTS[view].map(a=>a[0]))}if(ac.state!='running')ac.resume().catch(()=>{})}catch(e){}}
+async function sfx(n,{rate=1,fade=0,still=()=>true}={}){if(!ac||s.mute)return null;let f=n;if(MANY[n]){const o=[...MANY[n]].filter(c=>c!=lastPick[n]);f=n+'-'+(lastPick[n]=o[Math.floor(Math.random()*o.length)])}
+const t=ac.currentTime,b=await clip(f);if(!b||s.mute||ac.currentTime>t+1||!still())return null;const x=ac.createBufferSource(),g=ac.createGain(),v=LOUD[n]??.5;x.buffer=b;x.playbackRate.value=rate;g.gain.setValueAtTime(fade?0:v,ac.currentTime);if(fade)g.gain.linearRampToValueAtTime(v,ac.currentTime+fade);x.connect(g).connect(out);x.start();return{x,g,len:b.duration/rate}}
+// Purrs follow one another, overlapping a little, until quiet().
+async function purr(){const me=purring={};while(purring==me){const c=await sfx('purr',{fade:.4,still:()=>purring==me});if(purring!=me)return;me.now=c;await new Promise(r=>setTimeout(r,c?(c.len-.6)*1e3:1e3))}}
+function quiet(){const c=purring?.now;purring=null;if(c&&ac)c.g.gain.cancelScheduledValues(ac.currentTime),c.g.gain.setTargetAtTime(0,ac.currentTime,.15),c.x.stop(ac.currentTime+.9)}
 const say=t=>$('msg').textContent=t;
 const fish='<svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path fill="#ffd25a" d="M1 8Q8-1 16 7l7-5v12l-7-5Q8 17 1 8"/><circle cx="6" cy="7" r="1.3" fill="#12383c"/></svg>';
 function cat(i,x,y,k){const[a,b]=COATS[s.coat[i]],name=['Pompom','Top Hat'][i],tab=s.coat[i]==6,T=x=>tab?x:'',dark=s.coat[i]==3||s.coat[i]==1,line=dark?'#f4d7c4':'#3a2a26';
@@ -1529,24 +1564,25 @@ ${T('<path d="M-13-33l3-11 5 8M13-33l-3-11-5 8M0-37v-11" fill="none" stroke="#3b
 <g class="pw p1"><rect class="leg" x="-19" y="20" width="16" height="31" rx="8" fill="${a}" stroke="${b}" stroke-width="1.5"/>${T('<path class="leg" d="M-17 29h12M-17 36h12M-17 43h12" stroke="#3b3029" stroke-width="3" stroke-linecap="round"/>')}<ellipse cx="-11" cy="49" rx="10" ry="6" fill="${tab?'#5a4a3e':a}"/><path class="leg" d="M-14 47v5M-8 47v5" stroke="${line}" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></g><g class="pw p2"><rect class="leg" x="3" y="20" width="16" height="31" rx="8" fill="${a}" stroke="${b}" stroke-width="1.5"/>${T('<path class="leg" d="M5 29h12M5 36h12M5 43h12" stroke="#3b3029" stroke-width="3" stroke-linecap="round"/>')}<ellipse cx="11" cy="49" rx="10" ry="6" fill="${tab?'#5a4a3e':a}"/><path class="leg" d="M8 47v5M14 47v5" stroke="${line}" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></g>
 ${i?'<path d="M-24-46h48v6h-48z" fill="#5b2a86"/><path d="M-15-76h30l-2 31h-26z" fill="#6f38a0"/><path d="M6-76h9l-2 31H4z" fill="#5b2a86"/><path d="M-14-55h28v7h-28z" fill="#ffd25a"/>':'<path d="M-22 6Q0 16 22 6" fill="none" stroke="#ff6b57" stroke-width="6" stroke-linecap="round"/><circle cy="15" r="9" fill="#ffd25a"/><path d="M0 6v18M-9 15H9M-6 9l12 12M6 9l-12 12" stroke="#e8a92a" stroke-width="1.5"/>'}
 </g></g>`}
-function room(){$('room').setAttribute('preserveAspectRatio',innerWidth>=700?'xMidYMax meet':'xMidYMax slice');const R=ROOMS[view],n=won()-view*8,g=k=>R.things.map((t,i)=>t[k]&&i<n?`<g class="${view*8+i==fresh?'new':''}">${t[k]}</g>`:''),b=g('b');
+function room(){$('room').setAttribute('preserveAspectRatio',innerWidth>=700?'xMidYMax meet':'xMidYMax slice');const R=ROOMS[view],n=won()-view*8,g=k=>R.things.map((t,i)=>t[k]&&i<n?`<g class="${view*8+i==fresh?'new':''}"><g class="th" data-t="${i}" tabindex="0" role="button" aria-label="${t.n}">${t[k]}</g></g>`:''),b=g('b');
 $('room').innerHTML=R.bg+R.things.map((t,i)=>t.back?b[i]:'').join('')+R.things.map((t,i)=>t.back?'':b[i]).join('')+cat(0,160,126,.9)+cat(1,244,126,.9)+g('f').join('')+g('top').join('');
-$('rn').textContent=`${R.name} ${Math.max(0,Math.min(8,n))}/8`;$('rn').classList.remove('off');clearTimeout(rnT);rnT=setTimeout(()=>$('rn').classList.add('off'),3e3);$('prv').hidden=!view;$('nxt').hidden=view>=newest()}
+sfxLoad(ACTS[view].slice(0,Math.max(0,n)).map(a=>a[0]));$('rn').textContent=`${R.name} ${Math.max(0,Math.min(8,n))}/8`;$('rn').classList.remove('off');clearTimeout(rnT);rnT=setTimeout(()=>$('rn').classList.add('off'),3e3);$('prv').hidden=!view;$('nxt').hidden=view>=newest()}
 function slots(){const p=P();$('slots').classList.toggle('many',L().words.length>7);$('slots').innerHTML=L().words.map(w=>{const ok=p.found.includes(w),c=p.clue.includes(w);return `<div class="w ${ok?'ok':''} ${c?'cl':''} ${w==pick&&!ok?'pk':''}" ${ok?'role="img"':`role="button" tabindex="0" data-w="${w}"`} aria-label="${ok?w:w.length+' letter word'+(c?', clue: '+CLUES[w]:'')}">`+[...w].map(c=>`<i>${ok?c.toUpperCase():''}</i>`).join('')+'</div>'}).join('')}
 function bonus(){const b=P().bonus;$('bon').innerHTML=b.length?'<span>Bonus:</span>'+b.toReversed().map(w=>`<b>${w}</b>`).join(''):'';$('bon').scrollLeft=0}
 function bar(){$('treats').innerHTML=fish+s.treats;$('cost').innerHTML=CLUE+fish;$('cost').parentNode.style.opacity=s.treats<CLUE?.55:1;$('lvb').textContent='Level '+(s.lv+1)}
 const pos=k=>{const a=-Math.PI/2+k*2*Math.PI/order.length;return[118+82*Math.cos(a),118+82*Math.sin(a)]};
 function wheel(){$('wheel').innerHTML='<svg viewBox="0 0 236 236"><polyline id="ln" fill="none" stroke="#ff6b57" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'+order.map((i,k)=>{const[x,y]=pos(k);return `<button class="l" data-k="${k}" style="left:${x/2.36}%;top:${y/2.36}%">${L().letters[i]}</button>`}).join('')}
 const word=()=>sel.map(k=>L().letters[order[k]]).join('');
-function paint(pt){document.querySelectorAll('.l').forEach((b,k)=>b.classList.toggle('on',sel.includes(k)));const p=sel.map(pos);if(pt)p.push(pt);$('ln').setAttribute('points',p.map(q=>q.join()).join(' '));$('cur').innerHTML=sel.length?`<span>${word()}</span>`:'';$('go').disabled=$('clr').disabled=!sel.length}
+let shown=0;
+function paint(pt){if(sel.length>shown)sfx('tap',{rate:1+.07*(sel.length-1)});shown=sel.length;document.querySelectorAll('.l').forEach((b,k)=>b.classList.toggle('on',sel.includes(k)));const p=sel.map(pos);if(pt)p.push(pt);$('ln').setAttribute('points',p.map(q=>q.join()).join(' '));$('cur').innerHTML=sel.length?`<span>${word()}</span>`:'';$('go').disabled=$('clr').disabled=!sel.length}
 function mix(){const old=order.join();do{order=[...L().letters].map((_,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}while(order.join()==old||order.map(i=>L().letters[i]).join('')==L().words.at(-1)||around(order.map(i=>L().letters[i]).join('')));sel=[];wheel();paint()}
 function hop(){for(const i of[0,1]){const c=$('cat'+i);c.classList.remove('hop');c.getBoundingClientRect();c.classList.add('hop')}}
 function submit(){const w=word(),p=P();sel=[];paint();if(busy||!w)return;
 if(w.length<3)say('Words need 3 letters or more.');
 else if(p.found.includes(w)||p.bonus.includes(w))say(`You already found ${w}.`);
-else if(L().words.includes(w)){p.found.push(w);if(pick==w)pick=null;say('Yes! '+w.toUpperCase()+'!');hop();slots();check()}
-else if(L().bonus.includes(w)){p.bonus.push(w);const got=p.fish<FISH;if(got){p.fish++;s.treats++}say(got?`Bonus word: ${w}! You caught a fish.`:`Bonus word: ${w}! You already caught all the fish in this level.`);bar();bonus();hop()}
-else{say(rude(w)?'That one isn\'t in my word list. Try another!':`${w} isn't in my word list. Try another!`);const c=$('slots');c.classList.remove('shake');c.offsetWidth;c.classList.add('shake')}
+else if(L().words.includes(w)){sfx('word');p.found.push(w);if(pick==w)pick=null;say('Yes! '+w.toUpperCase()+'!');hop();slots();check()}
+else if(L().bonus.includes(w)){sfx('bonus');p.bonus.push(w);const got=p.fish<FISH;if(got){p.fish++;s.treats++}say(got?`Bonus word: ${w}! You caught a fish.`:`Bonus word: ${w}! You already caught all the fish in this level.`);bar();bonus();hop()}
+else{sfx('wrong');say(rude(w)?'That one isn\'t in my word list. Try another!':`${w} isn't in my word list. Try another!`);const c=$('slots');c.classList.remove('shake');c.offsetWidth;c.classList.add('shake')}
 save()}
 function check(){if(P().found.length<L().words.length)return;busy=true;if(!s.done.includes(L().letters))s.done.push(L().letters);const first=s.lv>=s.top;if(first){s.top=s.lv+1;s.treats+=2;bar()}else{s.treats++;bar()}
 const prize=first&&s.top%PER==0,n=won()-1,R=ROOMS[Math.floor(n/8)],full=prize&&n%8==7,end=s.lv==LEVELS-1,left=PER-s.top%PER;
@@ -1554,11 +1590,11 @@ if(first)view=Math.floor((prize?n:won())/8);view=Math.min(view,ROOMS.length-1);f
 $('wt').textContent=end&&first?'You did it!':full?R.name+' finished!':prize?'A new prize!':'Purr-fect!';
 $('wp').textContent=prize?`Pompom and Top Hat got ${R.things[n%8].n}. `+(end?'You finished every level!':full?`Next they're moving into the ${ROOMS[n/8+1|0].name.toLowerCase()}!`:'Plus 2 fish.'):first?`Plus 2 fish. ${left} more level${left>1?'s':''} to win a prize for the ${ROOMS[view].name.toLowerCase()}.`:'You found every word again. Plus 1 fish.';
 $('next').textContent=end?'Pick a level':'Next level';
-save();setTimeout(()=>{room();$('room').classList.add('knead');say('The kittens are making biscuits!')},600);setTimeout(()=>$('win').showModal(),2600)}
+save();setTimeout(()=>{room();$('room').classList.add('knead');sfx('win');purr();say('The kittens are making biscuits!')},600);setTimeout(()=>$('win').showModal(),2600)}
 function tidy(){const p=P(),ws=L().words;p.found=[...new Set([...p.found,...p.bonus])].filter(w=>ws.includes(w));p.bonus=p.bonus.filter(w=>L().bonus.includes(w));return p.found.length>=ws.length}
 // Pick a puzzle for level n: not one its neighbors have, and one that hasn't been finished yet if there is one.
 function deal(n){const b=Math.floor(n/PER),now=[0,1,2].map(i=>s.deal[b*PER+i]),free=SETS.slice(b*DRAW,b*DRAW+DRAW).filter(x=>!now.includes(x.letters)),fresh=free.filter(x=>!s.done.includes(x.letters)),from=fresh.length?fresh:free;s.deal[n]=from[Math.floor(Math.random()*from.length)].letters}
-function open(n){s.lv=n;busy=false;pick=null;fresh=-1;view=newest();room();$('room').classList.remove('knead');if(!L())deal(n);const again=tidy();if(again){deal(n);if(tidy())P().found=[]}order=[];say(again?'New letters this time!':n?'':'Swipe the letters to make a word.');bar();slots();bonus();mix();save()}
+function open(n){quiet();s.lv=n;busy=false;pick=null;fresh=-1;view=newest();room();$('room').classList.remove('knead');if(!L())deal(n);const again=tidy();if(again){deal(n);if(tidy())P().found=[]}order=[];say(again?'New letters this time!':n?'':'Swipe the letters to make a word.');bar();slots();bonus();mix();save()}
 $('next').onclick=()=>{$('win').close();if(s.lv<LEVELS-1)open(s.lv+1);else{open(s.lv);levels()}};
 $('win').addEventListener('cancel',e=>e.preventDefault());
 function levels(){$('grid').innerHTML=ROOMS.map((r,j)=>`<h3>${r.name}</h3><div>`+Array.from({length:24},(_,k)=>{const i=j*24+k;return `<button data-n="${i}" class="${i==s.lv?'now':''}" ${i>s.top?'disabled':''} aria-label="Level ${i+1}">${i+1}</button>`}).join('')+'</div>').join('');$('pick').showModal();const c=$('grid').querySelector('.now');c.focus({preventScroll:true});c.scrollIntoView({block:'center'})}
@@ -1567,7 +1603,7 @@ $('grid').onclick=e=>{const b=e.target.closest('button');if(b){$('pick').close()
 $('mix').onclick=()=>mix();$('clr').onclick=()=>{sel=[];paint()};$('go').onclick=submit;
 function hint(){if(busy)return;const p=P(),left=L().words.filter(w=>!p.found.includes(w)),w=left.includes(pick)?pick:left.find(w=>!p.clue.includes(w));
 if(!w)return say('You have a clue for every word. Tap a yellow word to read it again.');
-if(!p.clue.includes(w)){if(s.treats<CLUE)return say(`A clue costs ${CLUE} fish, and you have ${s.treats}. Find bonus words to catch more!`);s.treats-=CLUE;p.clue.push(w)}
+if(!p.clue.includes(w)){if(s.treats<CLUE)return say(`A clue costs ${CLUE} fish, and you have ${s.treats}. Find bonus words to catch more!`);s.treats-=CLUE;p.clue.push(w);sfx('hint')}
 pick=w;say(CLUES[w]);bar();slots();save()}
 function choose(w){if(busy)return;pick=w;slots();say(P().clue.includes(w)?CLUES[w]:`${w.length} letters. Press Hint for a clue about this word.`)}
 $('hint').onclick=hint;$('slots').onclick=e=>{const b=e.target.closest('[data-w]');if(b)choose(b.dataset.w)};
@@ -1583,16 +1619,29 @@ W.onpointerup=e=>{if(!drag||e.pointerId!=drag.id)return;const d=drag;drag=null;i
 W.onpointercancel=()=>{drag=null;sel=[];paint()};
 W.onclick=e=>{if(e.detail)return;const b=e.target.closest('.l');if(!b)return;const k=+b.dataset.k;if(sel.at(-1)==k)sel.pop();else if(!sel.includes(k))sel.push(k);paint()};
 addEventListener('click',e=>{if(e.detail)document.activeElement?.closest('main button')?.blur()});
-addEventListener('keydown',e=>{if(busy||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey)return;const c=e.key.toLowerCase(),b=e.target.closest?.('button,.cat,[data-w]');
+addEventListener('keydown',e=>{if(busy||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey)return;const c=e.key.toLowerCase();let b=e.target.closest?.('button,.cat,.th,[data-w]');
+if(sel.length&&b?.matches('.th,.cat'))b=null; // Enter finishes the word being spelled
+if(b?.classList.contains('th')&&(c=='enter'||c==' ')){e.preventDefault();act(b);return}
 if(b?.classList.contains('cat')&&(c=='enter'||c==' ')){e.preventDefault();fur(b);return}
 if(b?.dataset.w&&(c=='enter'||c==' ')){e.preventDefault();const w=b.dataset.w;choose(w);document.querySelector(`[data-w="${w}"]`)?.focus();return}
 if(c=='enter'&&!b)submit();else if(c=='backspace'){sel.pop();paint()}else{const k=order.findIndex((i,k)=>L().letters[i]==c&&!sel.includes(k));if(k>=0){sel.push(k);paint()}}});
-function fur(g){const i=+g.dataset.c;s.coat[i]=(s.coat[i]+1)%COATS.length;room();$('cat'+i).focus({preventScroll:true});save()}
+function fur(g){const i=+g.dataset.c;sfx(['pompom','tophat'][i]);s.coat[i]=(s.coat[i]+1)%COATS.length;room();$('cat'+i).focus({preventScroll:true});save()}
 addEventListener('resize',()=>$('room').setAttribute('preserveAspectRatio',innerWidth>=700?'xMidYMax meet':'xMidYMax slice'));
-$('room').onclick=e=>{const g=e.target.closest('.cat');if(g)fur(g)};
+// Tapping a thing plays its clip and moves it. A tap that just misses goes to the smallest thing close by.
+function act(g,at){const i=+g.dataset.t,[n,move,bit,sec]=ACTS[view][i],R=$('room'),b=g.getBBox(),[x,y]=at||[b.x+b.width/2,b.y+b.height/4];sfx(n);
+g.setAttribute('class','th');g.getBoundingClientRect();g.style.setProperty('--t',sec+'s');g.setAttribute('class','th act '+move+(move=='swing'?' hang':''));
+if(!BITS[bit]||calm.matches)return;R.querySelectorAll(`.bit[data-of="${i}"]`).forEach(e=>e.remove());const one=bit=='owl',T=document.createElementNS('http://www.w3.org/2000/svg','g');
+for(let k=0;k<(one?1:5);k++){const o=T.cloneNode();o.setAttribute('transform',one?'translate(194 68)':`translate(${x+(k-2)*9} ${y+(k%2)*5})`);o.dataset.of=i;o.classList.add('bits');const c=one?'peek':bit=='apple'||bit=='crumb'?'fall':'';
+o.innerHTML=`<g class="bit ${c}" style="--x:${(k-2)*13}px;animation-delay:${one?0:k*Math.min(.45,sec/6)}s">${BITS[bit]}</g>`;if(one){o.setAttribute('clip-path','url(#pane)');R.insertBefore(o,R.querySelector('#cat0').parentNode)}else R.append(o);setTimeout(()=>o.remove(),one?3600:1500+k*Math.min(450,sec*170))}}
+$('room').onclick=e=>{const g=e.target.closest('.cat');if(g)return fur(g);const m=$('room').getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m),at=e.detail?[q.x,q.y]:null;let t=e.target.closest('.th');
+if(!t)t=[...$('room').querySelectorAll('.th')].map(g=>{const b=g.getBBox(),d=Math.hypot(Math.max(b.x-q.x,0,q.x-b.x-b.width),Math.max(b.y-q.y,0,q.y-b.y-b.height));return{g,d,a:b.width*b.height}}).filter(o=>o.d<12).sort((a,b)=>a.a-b.a)[0]?.g;if(t)act(t,at)};
+$('mute').onclick=()=>{s.mute=!s.mute;muted();save();if(s.mute){quiet();ac?.suspend()}else{wake();if(busy)purr();sfx('word')}};
+function muted(){$('mute').classList.toggle('off',!!s.mute);$('mute').setAttribute('aria-pressed',!s.mute)}
+for(const t of['pointerdown','pointerup','click','keydown'])addEventListener(t,wake,true);
+addEventListener('visibilitychange',()=>{if(document.hidden)ac?.suspend();else if(ac)wake()});
 // First visit after the big update: keep the fish, fur and number of levels finished in the original game. Its save is left alone for original.html.
 function start(d){let o=d?.v==2?d:null;const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){}};if(!o)o=get(KEY);
 if(!o){const p=d?.lv!=null?d:get(OLD);if(p)o={top:p.top||0,lv:p.top||0,treats:p.treats??6,coat:p.tabby?p.coat:[6,p.coat?.[1]??3]}}
-if(o)s={...s,...o};if(!(s.lv<LEVELS))s.lv=LEVELS-1;if(o&&!o.done)s.done=Object.keys(s.prog).filter(l=>find(l)?.words.every(w=>s.prog[l].found.includes(w)));if(!L())deal(s.lv);if(tidy()&&s.lv<LEVELS-1&&s.lv<s.top)s.lv++;open(s.lv)}
+if(o)s={...s,...o};if(!(s.lv<LEVELS))s.lv=LEVELS-1;if(o&&!o.done)s.done=Object.keys(s.prog).filter(l=>find(l)?.words.every(w=>s.prog[l].found.includes(w)));if(!L())deal(s.lv);if(tidy()&&s.lv<LEVELS-1&&s.lv<s.top)s.lv++;open(s.lv);muted()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>s);if(hot?.ready)hot.ready(start);else start(hot?.data);
 }</script></body></html>
