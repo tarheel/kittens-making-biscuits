@@ -6,6 +6,9 @@ Every clip in `snd/` is cut from a recording on freesound.org that its maker rel
 |---|---|
 | `rug-a` | [footsteps on carpet.wav by semccab](https://freesound.org/s/154397/) |
 | `rug-d` | [dropping fabric onto floor by Wigglesworth](https://freesound.org/s/768130/) |
+| `bowl-g` | [Glass Ting.wav by LuttoAudio](https://freesound.org/s/170237/) |
+| `bowl-i` | [Crystal bowl F#3 1.wav by caiogracco](https://freesound.org/s/150454/) |
+| `bowl-j` | [cereal bowl.wav by cognito perceptu](https://freesound.org/s/38542/) |
 | `yarn-a` | [Kitten Playing, Growling by ecfike](https://freesound.org/s/476731/) |
 | `yarn-b` | [Cat trills shortly (calm/quiet) by CatPhony](https://freesound.org/s/850104/) |
 | `yarn-c` | [catwhirr.wav by steffcaffrey](https://freesound.org/s/415107/) |
@@ -29,6 +32,8 @@ Every clip in `snd/` is cut from a recording on freesound.org that its maker rel
 | `kettle-b` | [Tea kettle boiling whistling.wav by sethlind](https://freesound.org/s/265017/) |
 | `kettle-c` | [whistling teapot.wav by keweldog](https://freesound.org/s/181718/) |
 | `kettle-d` | [Kettle whistle by long9999999](https://freesound.org/s/659281/) |
+| `mat-h` | [Fabric Flap.wav by akennedybrewer](https://freesound.org/s/389170/) |
+| `mat-i` | [heavy cloth rustle.wav by jacobzeier](https://freesound.org/s/163164/) |
 | `cookies-a` | [Glass lid off.wav by BillyPalmer](https://freesound.org/s/435000/), [Eating Biscuit by WasabiWielder](https://freesound.org/s/334210/) |
 | `cookies-c` | [Crunchy cookie eating.wav by Morgan169](https://freesound.org/s/362024/) |
 | `cookies-d` | [cookie crunch by EerieLime](https://freesound.org/s/886008/) |
