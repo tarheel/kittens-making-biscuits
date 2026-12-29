@@ -1541,12 +1541,13 @@ const find=l=>{const x=SETS.find(x=>x.letters==l);if(x)x.bonus??=EXTRA.filter(w=
 const L=()=>find(s.deal[s.lv]),P=()=>s.prog[L().letters]??={found:[],bonus:[],clue:[],fish:0};
 const won=()=>Math.floor(s.top/PER),newest=()=>Math.min(ROOMS.length-1,Math.floor(won()/8));
 // Sounds: snd/<clip>.mp3, or one of several at random. The number is how loud. Where each clip comes from: SOUNDS.md.
-const LOUD={tap:.16,word:.4,bonus:.6,wrong:.35,hint:.35,purr:.75,tophat:.5,pompom:.5,win:.4},MANY={purr:'abcd',tophat:'abc',pompom:'abc',win:'abc'};
+const LOUD={tap:.16,word:.4,bonus:.6,wrong:.35,hint:.35,purr:.75,tophat:.5,pompom:.5,win:.4};
+const MANY={tophat:'abcde',purr:'abcdef',win:'abcd',rug:'ad',bowl:'',yarn:'abc',fort:'abcd',lights:'ad',oven:'abc',fridge:'ab',jars:'abd',kettle:'bcd',mat:'',cookies:'acd',pots:'abcd',cake:'bcd',bed:'ab',lamp:'abcd',teddy:'ac',stars:'cd',trunk:'ab',fish:'ab',canopy:'ab',bees:'ab',pond:'abd',tree:'cd',barrow:'abd',robin:'abd',rainbow:'abcd',tiles:'abcd',balloons:'abc',horn:'abd',rocker:'ad',owl:'abcd',telescope:'ad',galaxy:'abc',rocket:'acd',chest:'abd',lanterns:'acd',musicbox:'abc',crowns:'acd',word:'ab',pompom:'abc'}; // a clip for each letter, played at random; '' is silent
 let ac,out,purring=null,lastPick={};const clips={};
 const clip=f=>clips[f]??=fetch(`snd/${f}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>ac.decodeAudioData(a)).catch(()=>{delete clips[f];return null});
-const sfxLoad=l=>{if(ac&&!s.mute)l.forEach(n=>MANY[n]?[...MANY[n]].forEach(c=>clip(n+'-'+c)):clip(n))};
+const sfxLoad=l=>{if(ac&&!s.mute)l.forEach(n=>n in MANY?[...MANY[n]].forEach(c=>clip(n+'-'+c)):clip(n))};
 function wake(){if(s.mute||document.hidden)return;try{if(!ac){ac=new AudioContext();out=ac.createGain();out.connect(ac.destination);sfxLoad(Object.keys(LOUD));sfxLoad(ACTS[view].map(a=>a[0]))}if(ac.state!='running')ac.resume().catch(()=>{})}catch(e){}}
-async function sfx(n,{rate=1,fade=0,still=()=>true}={}){if(!ac||s.mute)return null;let f=n;if(MANY[n]){const o=[...MANY[n]].filter(c=>c!=lastPick[n]);f=n+'-'+(lastPick[n]=o[Math.floor(Math.random()*o.length)])}
+async function sfx(n,{rate=1,fade=0,still=()=>true}={}){if(!ac||s.mute)return null;if(MANY[n]==='')return null;let f=n;if(MANY[n]){const o=[...MANY[n]].filter(c=>c!=lastPick[n]);f=n+'-'+(lastPick[n]=o[Math.floor(Math.random()*o.length)])}
 const t=ac.currentTime,b=await clip(f);if(!b||s.mute||ac.currentTime>t+1||!still())return null;const x=ac.createBufferSource(),g=ac.createGain(),v=LOUD[n]??.5;x.buffer=b;x.playbackRate.value=rate;g.gain.setValueAtTime(fade?0:v,ac.currentTime);if(fade)g.gain.linearRampToValueAtTime(v,ac.currentTime+fade);x.connect(g).connect(out);x.start();return{x,g,len:b.duration/rate}}
 // Purrs follow one another, overlapping a little, until quiet().
 async function purr(){const me=purring={};while(purring==me){const c=await sfx('purr',{fade:.4,still:()=>purring==me});if(purring!=me)return;me.now=c;await new Promise(r=>setTimeout(r,c?(c.len-.6)*1e3:1e3))}}
@@ -1627,8 +1628,10 @@ if(b?.dataset.w&&(c=='enter'||c==' ')){e.preventDefault();const w=b.dataset.w;ch
 if(c=='enter'&&!b)submit();else if(c=='backspace'){sel.pop();paint()}else{const k=order.findIndex((i,k)=>L().letters[i]==c&&!sel.includes(k));if(k>=0){sel.push(k);paint()}}});
 function fur(g){const i=+g.dataset.c;sfx(['pompom','tophat'][i]);s.coat[i]=(s.coat[i]+1)%COATS.length;room();$('cat'+i).focus({preventScroll:true});save()}
 addEventListener('resize',()=>$('room').setAttribute('preserveAspectRatio',innerWidth>=700?'xMidYMax meet':'xMidYMax slice'));
+// A thing tapped again fades out its last clip, so two music box tunes never play over each other.
+const rings={};async function ring(n){const o=rings[n],me=rings[n]={};if(o?.c){o.c.g.gain.setTargetAtTime(0,ac.currentTime,.05);o.c.x.stop(ac.currentTime+.3)}me.c=await sfx(n,{still:()=>rings[n]==me})}
 // Tapping a thing plays its clip and moves it. A tap that just misses goes to the smallest thing close by.
-function act(g,at){const i=+g.dataset.t,[n,move,bit,sec]=ACTS[view][i],R=$('room'),b=g.getBBox(),[x,y]=at||[b.x+b.width/2,b.y+b.height/4];sfx(n);
+function act(g,at){const i=+g.dataset.t,[n,move,bit,sec]=ACTS[view][i],R=$('room'),b=g.getBBox(),[x,y]=at||[b.x+b.width/2,b.y+b.height/4];ring(n);
 g.setAttribute('class','th');g.getBoundingClientRect();g.style.setProperty('--t',sec+'s');g.setAttribute('class','th act '+move+(move=='swing'?' hang':''));
 if(!BITS[bit]||calm.matches)return;R.querySelectorAll(`.bit[data-of="${i}"]`).forEach(e=>e.remove());const one=bit=='owl',T=document.createElementNS('http://www.w3.org/2000/svg','g');
 for(let k=0;k<(one?1:5);k++){const o=T.cloneNode();o.setAttribute('transform',one?'translate(194 68)':`translate(${x+(k-2)*9} ${y+(k%2)*5})`);o.dataset.of=i;o.classList.add('bits');const c=one?'peek':bit=='apple'||bit=='crumb'?'fall':'';
