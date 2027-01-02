@@ -1,0 +1,2 @@
+# GitHub Pages: what the website doesn't need. ios/ also has a link that only works after npm ci, which could stop the build.
+exclude: [ios, tools, node_modules, dist-app, package.json, package-lock.json, capacitor.config.json]

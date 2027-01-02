@@ -22,17 +22,30 @@ Host these files on any static site, such as GitHub Pages. You can also open `in
 - `index.html`: the whole game (page, styles, script, art, puzzles, and clues)
 - `original.html`: the first version, with 24 levels. `?original` opens it.
 - `snd/`: the sound clips. `SOUNDS.md` lists where each came from.
-- `tools/`: the scripts that cut the clips. The game doesn't need them.
+- `fonts/`: the lettering, Baloo 2, under the license in `OFL.txt`
+- `ios/`: the iPhone and iPad app, which carries the same `index.html`
+- `tools/`: the scripts that cut the clips and build the app. The game doesn't need them.
 - `apple-touch-icon.png`: the Home Screen icon
 - `WORD-LIST-COPYRIGHT.txt`: the notice for the word list
 
 ## Good to know
 
 - Progress is saved in the player's browser. It does not move between devices.
-- The lettering loads from Google Fonts. Without a connection, the game uses a built-in font.
 - To change the puzzles, edit `SETS` in `index.html`. Each puzzle is a list of words to find, ending with the word that gives the letters. Keep them in order of difficulty, with 72 for each room. Every word needs a clue in `CLUES`. Bonus words come from `EXTRA`. Check that new letters can't spell a rude word.
 - To change the rooms, edit `ROOMS`. To change what a thing does when tapped, edit `ACTS`. To change the price of a hint, edit `CLUE`.
 - The new version keeps its own save. The first time it opens, it copies the fish, fur colors, and number of finished levels from the original.
+
+## iPhone and iPad app
+
+The app (`com.tarheel.kittensmakingbiscuits`, called Biscuits on the Home Screen) is the game itself inside [Capacitor](https://capacitorjs.com), so it works without a connection. It needs Node 24, and a Mac with Xcode to build.
+
+- `npm ci`, then `npm run app`, copies the game into the Xcode project. Do it again after every change to the game. Then open `ios/App/App.xcodeproj` to run it.
+- `tools/testflight.sh` builds the app as Apple wants it and checks it, sending nothing. With `--upload` it also sends it to TestFlight. That needs `APPLE_TEAM_ID` set (it isn't kept here), Xcode signed in to that team, and the app's record in App Store Connect. TestFlight builds stop working after 90 days.
+- Changes to the website don't reach the app until a new build goes to TestFlight.
+- The app's progress is separate from the website's. The app also keeps a copy in a file, in case iOS clears the page's storage.
+- iPhones show the app upright only. The silent switch may mute its sounds.
+- `npm run icons` draws the icon and launch picture from Pompom in the game (needs Playwright).
+- To raise the version, change `MARKETING_VERSION` in the Xcode project.
 
 ## Credits
 

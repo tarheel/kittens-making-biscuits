@@ -1,0 +1,17 @@
+{
+  "name": "kittens-making-biscuits",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "app": "node tools/app.mjs && cap sync ios",
+    "icons": "node tools/icons.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  }
+}
