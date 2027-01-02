@@ -1,0 +1,7 @@
+{
+  "appId": "com.tarheel.kittensmakingbiscuits",
+  "appName": "Kittens Making Biscuits",
+  "webDir": "dist-app",
+  "backgroundColor": "#0d5c63",
+  "ios": { "contentInset": "never" }
+}
